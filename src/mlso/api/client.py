@@ -162,13 +162,19 @@ def about(
         raise ServerError(f"Connection error reaching {url}", r.status_code)
 
     if not r.ok:
-        j = r.json()
+        try:
+            j = r.json()
+        except json.decoder.JSONDecodeError as e:
+            j = {"message": r.text}
         msg = j["message"]
         raise ServerError(
             f"Server response: {r.status_code} {r.reason} ({msg})", r.status_code
         )
 
-    j = r.json()
+    try:
+        j = r.json()
+    except json.decoder.JSONDecodeError as e:
+        raise ServerError(e)
 
     if verbose:
         logger.debug(pformat(j))
@@ -216,7 +222,11 @@ def instruments(
     if not r.ok:
         raise ServerError(f"Server response: {r.status_code} {r.reason}", r.status_code)
 
-    instruments = r.json()
+    try:
+        instruments = r.json()
+    except json.decoder.JSONDecodeError as e:
+        raise ServerError(e)
+
     if verbose:
         logger.debug(pformat(instruments))
 
@@ -236,7 +246,10 @@ def instruments(
         except requests.exceptions.ConnectionError as e:
             raise ServerError(f"Connection error reaching {url}", r.status_code)
 
-        j = r.json()
+        try:
+            j = r.json()
+        except json.decoder.JSONDecodeError as e:
+            raise ServerError(e)
 
         if verbose:
             logger.debug(pformat(j))
@@ -275,7 +288,10 @@ def instrument_info(
     except requests.exceptions.ConnectionError as e:
         raise ServerError(f"Connection error reaching {url}", r.status_code)
 
-    j = r.json()
+    try:
+        j = r.json()
+    except json.decoder.JSONDecodeError as e:
+        raise ServerError(e)
 
     if verbose:
         logger.debug(pformat(j))
@@ -319,7 +335,11 @@ def datasets(
     if not r.ok:
         raise ServerError(f"Server response: {r.status_code} {r.reason}", r.status_code)
 
-    datasets = r.json()
+    try:
+        datasets = r.json()
+    except json.decoder.JSONDecodeError as e:
+        raise ServerError(e)
+
     if verbose:
         logger.debug(pformat(datasets))
 
@@ -340,7 +360,10 @@ def datasets(
         except requests.exceptions.ConnectionError as e:
             raise ServerError(f"Connection error reaching {url}", r.status_code)
 
-        j = r.json()
+        try:
+            j = r.json()
+        except json.decoder.JSONDecodeError as e:
+            raise ServerError(e)
 
         if verbose:
             logger.debug(pformat(j))
@@ -389,7 +412,10 @@ def dataset_info(
     except requests.exceptions.ConnectionError as e:
         raise ServerError(f"Connection error reaching {url}", r.status_code)
 
-    j = r.json()
+    try:
+        j = r.json()
+    except json.decoder.JSONDecodeError as e:
+        raise ServerError(e)
 
     if verbose:
         logger.debug(pformat(j))
@@ -463,7 +489,10 @@ def products(
             f"Server response: {r.status_code} {r.reason} {msg}", r.status_code
         )
 
-    j = r.json()
+    try:
+        j = r.json()
+    except json.decoder.JSONDecodeError as e:
+        raise ServerError(e)
 
     if verbose:
         logger.debug(pformat(j))
@@ -506,7 +535,10 @@ def product_info(
             f"Server response: {r.status_code} {r.reason} {msg}", r.status_code
         )
 
-    j = r.json()
+    try:
+        j = r.json()
+    except json.decoder.JSONDecodeError as e:
+        raise ServerError(e)
 
     if verbose:
         logger.debug(pformat(j))
@@ -548,12 +580,19 @@ def authenticate(
 
         if not r.ok:
             if r.status_code == 404:
-                info = r.json()
+                try:
+                    info = r.json()
+                except json.decoder.JSONDecodeError as e:
+                    raise ServerError(e)
                 if verbose:
                     logger.debug(pformat(info))
                 raise UserNotFound(info["message"])
             else:
-                j = r.json()
+                try:
+                    j = r.json()
+                except json.decoder.JSONDecodeError as e:
+                    raise ServerError(e)
+
                 msg = j["message"]
                 raise ServerError(
                     f"Server response: {r.status_code} {r.reason} ({msg})",
@@ -714,13 +753,21 @@ def files(
         raise ServerError(f"Connection error reaching {url}")
 
     if not r.ok:
-        j = r.json()
+        try:
+            j = r.json()
+        except json.decoder.JSONDecodeError as e:
+            j = {"message": r.text}
+
         msg = j["message"]
         raise ServerError(
             f"Server response: {r.status_code} {r.reason} ({msg})", r.status_code
         )
 
-    j = r.json()
+    try:
+        j = r.json()
+    except json.decoder.JSONDecodeError as e:
+        raise ServerError(e)
+
     if verbose:
         logger.debug(pformat(j))
 
@@ -791,13 +838,21 @@ def data(
         raise ServerError(f"Connection error reaching {url}")
 
     if not r.ok:
-        j = r.json()
+        try:
+            j = r.json()
+        except json.decoder.JSONDecodeError as e:
+            j = {"message": r.text}
+
         msg = j["message"]
         raise ServerError(
             f"Server response: {r.status_code} {r.reason} ({msg})", r.status_code
         )
 
-    j = r.json()
+    try:
+        j = r.json()
+    except json.decoder.JSONDecodeError as e:
+        raise ServerError(e)
+
     if verbose:
         logger.debug(pformat(j))
 
